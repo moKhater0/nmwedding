@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed & Nawal's Wedding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fffdfb;
+            --accent: #d4af37;
+            --text: #333;
+            --overlay-dark: rgba(0, 0, 0, 0.5);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Catchy Entry Overlay --- */
+        #entry-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(var(--overlay-dark), var(--overlay-dark)), 
+                        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2000') center/cover;
+            z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: all 1s ease-in-out;
+        }
+
+        .entry-frame {
+            border: 2px solid var(--accent);
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            width: 80%; max-width: 400px;
+        }
+
+        .entry-frame h2 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: white; margin: 0; }
+        .entry-frame p { color: white; letter-spacing: 3px; margin-bottom: 30px; text-transform: uppercase; font-size: 0.8rem; }
+
+        .start-btn {
+            background: var(--accent); color: white; border: none;
+            padding: 15px 40px; border-radius: 50px;
+            cursor: pointer; font-weight: 600; letter-spacing: 2px;
+            animation: pulse 2s infinite; transition: 0.3s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { transform: scale(0.95); }
+        }
+
+        /* --- Main Content --- */
+        section { padding: 80px 20px; text-align: center; opacity: 0; transform: translateY(40px); transition: 1s; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        /* الغلاف الثابت (Hero) */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000') center/cover fixed;
+            color: white;
+        }
+
+        .hero h1 { font-family: 'Great Vibes', cursive; font-size: 5.5rem; margin: 10px 0; }
+
+        /* Timer with Seconds */
+        #timer { display: flex; gap: 10px; margin-top: 30px; justify-content: center; }
+        .time-box { background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); padding: 10px; border-radius: 10px; min-width: 60px; border: 1px solid rgba(255,255,255,0.3); }
+        .time-box span { display: block; font-size: 1.5rem; font-weight: 600; }
+        .time-box small { font-size: 0.7rem; text-transform: uppercase; display: block; }
+
+        /* Gallery Grid */
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 900px; margin: 40px auto; }
+        @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+        
+        .gallery-item { border-radius: 15px; overflow: hidden; aspect-ratio: 1/1; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .details-card { background: white; padding: 40px; border-radius: 20px; max-width: 600px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .map-link { background: var(--text); color: white; padding: 12px 25px; text-decoration: none; border-radius: 50px; display: inline-block; margin-top: 20px; font-weight: 600; }
+
+        /* Falling Petals */
+        .petal { position: fixed; top: -10%; color: #ffb7c5; z-index: 999; pointer-events: none; animation: fall linear infinite; }
+        @keyframes fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="entry-overlay">
+        <div class="entry-frame">
+            <p>Our Wedding Invitation</p>
+            <h2>Mohamed & Nawal</h2>
+            <div style="margin-top: 30px;">
+                <button class="start-btn" onclick="openInvitation()">OPEN WITH LOVE</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem;">Save The Date</div>
+        <h1>Mohamed & Nawal</h1>
+        <p>August 27, 2026</p>
+        
+        <div id="timer">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+            <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+            <div class="time-box" style="background: var(--accent);"><span id="secs">00</span><small>Secs</small></div>
+        </div>
+    </header>
+
+    <section class="gallery-section">
+        <h2 style="font-family: 'Great Vibes'; font-size: 3.5rem; color: var(--accent);">Our Engagement</h2>
+        <p>A glimpse of our special moments</p>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://i.ibb.co/LXcw6VXK/Whats-App-Image-2026-04-17-at-3-19-55-PM-1.jpg" alt="Engagement 1"></div>
+            <div class="gallery-item"><img src="https://i.ibb.co/jpsYrqZ/Whats-App-Image-2026-04-17-at-3-19-55-PM.jpg" alt="Engagement 2"></div>
+            <div class="gallery-item"><img src="https://i.ibb.co/XZs1wXph/Whats-App-Image-2026-04-17-at-3-19-55-PM-3.jpg" alt="Engagement 3"></div>
+            <div class="gallery-item"><img src="https://i.ibb.co/SDVVd679/Whats-App-Image-2026-04-17-at-3-19-55-PM-2.jpg" alt="Engagement 4"></div>
+        </div>
+    </section>
+
+    <section class="venue-section" style="background: #fefaf5;">
+        <div class="details-card">
+            <h2 style="font-family: 'Great Vibes'; font-size: 3rem; color: var(--accent);">Venue & Time</h2>
+            <p><strong>Thursday, August 27, 2026</strong></p>
+            <p>At 7:00 PM</p>
+            <hr style="width: 50px; border: 1px solid var(--accent); margin: 20px auto;">
+            <p>We look forward to seeing you there!</p>
+            <a href="https://maps.app.goo.gl/NqZZckZcoKsFz3KdA?g_st=ic" target="_blank" class="map-link">Google Maps Location</a>
+        </div>
+    </section>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/ktm22y.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function openInvitation() {
+            const overlay = document.getElementById('entry-overlay');
+            overlay.style.opacity = '0';
+            overlay.style.transform = 'scale(1.1)';
+            setTimeout(() => { 
+                overlay.style.display = 'none'; 
+                document.querySelectorAll('section').forEach(s => observer.observe(s));
+            }, 1000);
+            
+            document.getElementById('bgMusic').play();
+            createPetals();
+        }
+
+        function createPetals() {
+            for (let i = 0; i < 20; i++) {
+                let petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.innerText = '🌸';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                document.body.appendChild(petal);
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+
+        // Countdown Timer for 7 PM with Seconds
+        const countDate = new Date("August 27, 2026 19:00:00").getTime();
+        
+        const updateTimer = () => {
+            const now = new Date().getTime();
+            const gap = countDate - now;
+
+            const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+
+            const d = Math.floor(gap / day);
+            const h = Math.floor((gap % day) / hour);
+            const m = Math.floor((gap % hour) / minute);
+            const s = Math.floor((gap % minute) / second);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('mins').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('secs').innerText = s < 10 ? '0' + s : s;
+        };
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
